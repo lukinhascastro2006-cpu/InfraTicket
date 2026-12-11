@@ -1,0 +1,72 @@
+/* =====================================================================
+   InfraTicket 2.0 — usuario.css (exclusivo da Área do Colaborador)
+   ===================================================================== */
+
+fieldset.campo { border: 0; }
+
+/* Cartões de criticidade (mantidos da versão 1) */
+.opcoes-crit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.crit-opcao input, .tipo-opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.crit-opcao .caixa {
+  display: block; height: 100%; padding: 10px 10px 10px 12px;
+  border: 1px solid var(--line); border-left: 4px solid var(--cor); border-radius: 9px;
+  background: var(--bg-2); cursor: pointer; transition: .15s;
+}
+.crit-opcao .caixa strong { display: block; font-size: 13px; color: var(--cor); }
+.crit-opcao .caixa small { display: block; font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.crit-opcao input:checked + .caixa { border-color: var(--cor); background: color-mix(in srgb, var(--cor) 12%, var(--bg-2)); box-shadow: 0 0 0 1px var(--cor); }
+.crit-opcao input:focus-visible + .caixa, .tipo-opcao input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.crit-opcao.sugerida .caixa::after { content: "sugerida"; display: inline-block; margin-top: 5px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line-2); padding: 0 5px; border-radius: 4px; }
+.c-baixa { --cor: var(--crit-baixa); } .c-media { --cor: var(--crit-media); }
+.c-alta { --cor: var(--crit-alta); } .c-critica { --cor: var(--crit-critica); }
+
+/* Tipo do problema */
+.tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tipo-opcao span { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg-2); cursor: pointer; font-size: 12.5px; color: var(--muted); }
+.tipo-opcao span strong { display: block; color: var(--text); font-size: 13px; }
+.tipo-opcao input:checked + span { border-color: var(--brand); background: var(--brand-soft); }
+
+/* Anexos do formulário */
+.zona-anexo { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px dashed var(--line-2); border-radius: 10px; background: var(--bg-2); cursor: pointer; color: var(--muted); transition: .15s; }
+.zona-anexo:hover, .zona-anexo.arrastando, .zona-anexo:focus-within { border-color: var(--brand); color: #93c5fd; }
+.zona-anexo .icon { width: 26px; height: 26px; }
+.zona-anexo strong { display: block; color: var(--text); font-size: 13px; }
+.zona-anexo small { font-size: 11.5px; }
+
+.acoes-form { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Prévia da triagem */
+.lateral-fixa { position: sticky; top: 76px; }
+.previa dl { display: grid; gap: 8px; margin: 10px 0; }
+.previa dl div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.previa dt { font-size: 12px; color: var(--muted); }
+.previa dd { font-weight: 600; font-size: 13px; text-align: right; }
+.aviso-sugestao { margin-top: 10px; font-size: 12px; padding: 10px; border-radius: 8px; background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.3); color: #fde68a; }
+
+/* Chips de status */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+.chip:hover { color: var(--text); }
+.chip.ativo { background: var(--brand-soft); border-color: rgba(59,130,246,.45); color: #93c5fd; }
+.chip b { margin-left: 4px; opacity: .8; }
+.barra-lista { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.barra-lista input { max-width: 280px; }
+
+/* Destaques do detalhe */
+.destaque { border-radius: 12px; padding: 16px; border: 1px solid; }
+.destaque h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 6px; }
+.destaque-aguardando { border-color: rgba(244,114,182,.45); background: rgba(244,114,182,.07); }
+.destaque-aguardando h3 { color: #f9a8d4; }
+.destaque-resolvido { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.07); }
+.destaque-resolvido h3 { color: #4ade80; }
+.destaque .barra-acoes { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .opcoes-crit { grid-template-columns: 1fr 1fr; }
+  .lateral-fixa { position: static; }
+}
+@media (max-width: 460px) {
+  .opcoes-crit, .tipos { grid-template-columns: 1fr; }
+  .acoes-form { flex-direction: column-reverse; }
+  .acoes-form .btn { width: 100%; }
+}

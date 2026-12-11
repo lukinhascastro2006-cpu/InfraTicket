@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | InfraTicket</title>
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="login-layout">
+    <section class="login-apresentacao" aria-label="Sobre o InfraTicket">
+      <div class="brand brand-grande"><img src="/assets/images/logo.svg" alt=""><span>InfraTicket</span></div>
+      <h1>Service Desk de TI com triagem e direcionamento automáticos.</h1>
+      <p class="muted">Abra chamados, acompanhe prazos e converse com a equipe técnica. Cada ticket é classificado e enviado ao departamento certo.</p>
+      <ol class="login-fluxo">
+        <li><span>1</span><div><strong>Abertura</strong><small>O colaborador descreve o problema e informa a criticidade.</small></div></li>
+        <li><span>2</span><div><strong>Triagem</strong><small>O sistema pontua o texto, sugere prioridade e explica o direcionamento.</small></div></li>
+        <li><span>3</span><div><strong>Atendimento com SLA</strong><small>A equipe recebe o ticket na fila, com prazos e alertas.</small></div></li>
+      </ol>
+    </section>
+
+    <!-- Login -->
+    <section class="login-card card" id="cardLogin" aria-labelledby="tituloLogin">
+      <h2 id="tituloLogin">Acessar o sistema</h2>
+      <p class="muted small">Você será levado automaticamente para a área do seu perfil (colaborador, técnico ou gestor).</p>
+      <div id="aviso" class="alerta-info hidden" role="status"></div>
+      <form id="formLogin" novalidate>
+        <div class="campo">
+          <label for="identificador">Usuário ou e-mail</label>
+          <input type="text" id="identificador" name="identificador" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="120">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <div class="senha-wrap">
+            <input type="password" id="senha" name="senha" autocomplete="current-password" required maxlength="128">
+            <button type="button" class="btn-olho" data-alvo="senha" aria-label="Mostrar senha"><i data-icon="eye"></i></button>
+          </div>
+        </div>
+        <div id="erroLogin" class="alerta-erro hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-entrar">Entrar <i data-icon="chevron"></i></button>
+      </form>
+      <div class="login-links">
+        <button type="button" class="link-btn" id="btnEsqueci">Esqueci minha senha</button>
+        <button type="button" class="link-btn" id="btnPrivacidade">Privacidade e proteção de dados</button>
+      </div>
+      <p class="aviso-prototipo small">Sistema executado localmente neste computador. Contas de demonstração: consulte o README.</p>
+    </section>
+
+    <!-- Troca obrigatória de senha (senha temporária) -->
+    <section class="login-card card hidden" id="cardTroca" aria-labelledby="tituloTroca">
+      <h2 id="tituloTroca">Crie uma nova senha</h2>
+      <p class="muted small">Você entrou com uma senha temporária. Defina uma senha pessoal para continuar.</p>
+      <form id="formTroca" novalidate>
+        <div class="campo"><label for="tAtual">Senha temporária</label><input type="password" id="tAtual" autocomplete="current-password" required></div>
+        <div class="campo"><label for="tNova">Nova senha</label>
+          <input type="password" id="tNova" autocomplete="new-password" required aria-describedby="regraSenha">
+          <div class="ajuda" id="regraSenha">Mínimo de 8 caracteres, com letras e números.</div></div>
+        <div class="campo"><label for="tConf">Confirme a nova senha</label><input type="password" id="tConf" autocomplete="new-password" required></div>
+        <div id="erroTroca" class="alerta-erro hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-entrar">Salvar e continuar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/ui.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

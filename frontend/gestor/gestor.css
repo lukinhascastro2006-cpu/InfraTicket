@@ -1,0 +1,3 @@
+/* Área do Gestor: usa os estilos compartilhados de css/layout.css e usuario.css (chips/destaques). */
+@import url("/usuario/usuario.css");
+code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--bg-2); padding: 1px 5px; border-radius: 4px; }

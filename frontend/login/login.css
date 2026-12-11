@@ -1,0 +1,87 @@
+/* =====================================================================
+   InfraTicket — login.css (estilos exclusivos da tela de login)
+   ===================================================================== */
+
+body {
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(59,130,246,.16), transparent 60%),
+    radial-gradient(700px 400px at 110% 110%, rgba(167,139,250,.08), transparent 60%),
+    var(--bg);
+}
+
+.login-layout {
+  min-height: 100vh;
+  max-width: 1120px; margin: 0 auto; padding: 40px 24px;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center;
+}
+
+/* ---------- Apresentação ---------- */
+.brand-grande { font-size: 22px; margin-bottom: 28px; }
+.brand-grande img { width: 40px; height: 40px; }
+.login-apresentacao h1 { font-size: 34px; max-width: 520px; margin-bottom: 14px; }
+.login-apresentacao > p { max-width: 480px; font-size: 15px; }
+.login-fluxo { list-style: none; margin-top: 30px; display: grid; gap: 12px; max-width: 460px; }
+.login-fluxo li { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(20,24,29,.6); }
+.login-fluxo span { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--brand-soft); color: #93c5fd; font-weight: 700; font-size: 12px; border: 1px solid rgba(59,130,246,.4); }
+.login-fluxo strong { display: block; font-size: 14px; }
+.login-fluxo small { color: var(--muted); font-size: 12.5px; }
+
+/* ---------- Card do formulário ---------- */
+.login-card { padding: 28px; box-shadow: var(--shadow); }
+.login-card h2 { font-size: 20px; }
+.login-card form { margin-top: 20px; }
+
+/* Seletor do tipo de acesso */
+.tipo-acesso { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; }
+.tipo-opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.tipo-opcao span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 7px; font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer; transition: .15s; }
+.tipo-opcao input:checked + span { background: var(--brand); color: #fff; }
+.tipo-opcao input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.descricao-tipo { font-size: 12px; color: var(--muted); margin: 8px 2px 18px; }
+
+/* Seleção da área administrativa */
+.grupo-area { border: 0; margin-bottom: 16px; }
+.opcoes-area { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.area-opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.area-opcao .caixa { display: block; height: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg-2); cursor: pointer; transition: .15s; }
+.area-opcao .caixa strong { display: block; font-size: 12px; letter-spacing: .08em; }
+.area-opcao .caixa small { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
+.area-opcao input:checked + .caixa { border-color: var(--brand); background: var(--brand-soft); }
+.area-opcao input:focus-visible + .caixa { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.senha-wrap { position: relative; }
+.senha-wrap input { padding-right: 42px; }
+.btn-olho { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); padding: 8px; }
+.btn-olho:hover { color: var(--text); }
+
+.alerta-erro { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; margin-bottom: 14px; border-radius: var(--radius-sm); background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.4); color: #fecaca; font-size: 13px; }
+.btn-entrar { padding: 12px; font-size: 14px; }
+
+/* Contas de teste */
+.contas-teste { margin-top: 20px; border: 1px dashed var(--line-2); border-radius: 10px; padding: 10px 12px; }
+.contas-teste summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: #c9d1da; display: flex; align-items: center; gap: 6px; list-style: none; }
+.contas-teste summary::-webkit-details-marker { display: none; }
+.contas-teste[open] summary { margin-bottom: 8px; }
+.lista-contas { display: grid; gap: 6px; margin-top: 8px; }
+.conta-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); }
+.conta-item:hover { border-color: var(--brand); }
+.conta-item strong { display: block; font-size: 12.5px; }
+.conta-item small { color: var(--muted); font-size: 11.5px; }
+
+.aviso-prototipo { margin-top: 16px; color: var(--muted-2); text-align: center; }
+.link-btn { background: none; border: 0; color: #93c5fd; text-decoration: underline; font-size: inherit; padding: 0; margin-left: 4px; }
+
+@media (max-width: 900px) {
+  .login-layout { grid-template-columns: 1fr; gap: 28px; padding: 28px 16px; }
+  .login-apresentacao h1 { font-size: 24px; }
+  .login-fluxo { display: none; }
+  .brand-grande { margin-bottom: 16px; }
+}
+@media (max-width: 420px) {
+  .opcoes-area { grid-template-columns: 1fr; }
+  .login-card { padding: 20px; }
+}
+
+/* ---------- Versão 2.0 ---------- */
+.login-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; font-size: 12.5px; }
+.alerta-info { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; margin: 14px 0 0; border-radius: var(--radius-sm); background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.4); color: #bfdbfe; font-size: 13px; }

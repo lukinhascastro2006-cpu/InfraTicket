@@ -1,0 +1,6 @@
+# Dados locais (banco, anexos, backups, logs) e ambiente Python
+dados/
+.venv/
+pacotes/
+__pycache__/
+*.pyc
